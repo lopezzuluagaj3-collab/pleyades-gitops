@@ -30,6 +30,16 @@ spec:
         fsGroup: 65532
         seccompProfile:
           type: RuntimeDefault
+      # Reparte las réplicas entre nodos (kubernetes.io/hostname).
+      # Sin esto el scheduler las empaqueta en un nodo porque requests.cpu=100m
+      # cabe de sobra, y el HPA escala réplicas sin ganar capacidad real.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: pleyades-app
       containers:
         - name: api
           image: ghcr.io/lopezzuluagaj3-collab/pleyades-app:918f1c4021add39d63d8c2d65c08c74e25d90ff8
