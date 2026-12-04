@@ -32,7 +32,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/lopezzuluagaj3-collab/pleyades-app:29f6a8886afbe5cd06b0e738880a82634d93c6bc
+          image: ghcr.io/lopezzuluagaj3-collab/pleyades-app:918f1c4021add39d63d8c2d65c08c74e25d90ff8
           imagePullPolicy: Always
           ports:
             - name: http
